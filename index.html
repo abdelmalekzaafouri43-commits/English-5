@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>English Exam Pack · Mr.Zaafouri Abdelmalek</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{background:#0a0e27;font-family:Arial,sans-serif;color:#fff;padding:15px;padding-bottom:90px}
+        h1{font-size:18px;color:#fbbf24;margin-bottom:5px}
+        .sub{font-size:11px;color:#93c5fd;margin-bottom:10px}
+        .chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:15px}
+        .chip{background:rgba(255,255,255,.1);padding:6px 14px;border-radius:20px;font-size:11px;color:#93c5fd;border:1px solid rgba(255,255,255,.2);cursor:pointer;white-space:nowrap}
+        .chip.active{background:#3b82f6;color:#fff}
+        .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+        .card{background:#1a1f4e;border-radius:14px;padding:15px 10px;border:1px solid rgba(255,255,255,.15);cursor:pointer;text-align:center}
+        .card:active{background:#2a2f6e}
+        .card-icon{font-size:32px}
+        .card-title{font-weight:bold;font-size:12px;margin-top:5px}
+        .card-sub{font-size:10px;color:#93c5fd}
+        .exam-box{background:#1a1f4e;border-radius:14px;padding:15px;margin:12px 0;border:1px solid rgba(255,255,255,.15)}
+        .exam-box h3{font-size:14px;color:#fbbf24;margin-bottom:8px}
+        .exam-box p{font-size:12px;color:#c4d4f0;line-height:1.8;margin-bottom:5px}
+        .passage{background:rgba(255,255,255,.05);padding:15px;border-radius:10px;margin:10px 0;line-height:1.9}
+        textarea{width:100%;background:#0a0e27;border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:10px;color:#fff;min-height:80px;font-family:inherit;font-size:12px}
+        .btn{background:#fbbf24;color:#0a0e27;border:none;border-radius:25px;padding:10px 14px;font-weight:bold;cursor:pointer;margin:5px 3px;font-family:inherit;font-size:11px}
+        .btn-green{background:#10b981;color:#fff}
+        .btn-purple{background:#8b5cf6;color:#fff}
+        .btn-orange{background:#f97316;color:#fff}
+        #backBtn{background:#ef4444;color:#fff;border:none;border-radius:20px;padding:8px 15px;font-weight:bold;cursor:pointer;margin-bottom:10px;font-family:inherit}
+        .blank{display:inline-block;border-bottom:2px dashed #3b82f6;min-width:60px}
+        table{width:100%;border-collapse:collapse;margin:10px 0}
+        th,td{border:1px solid rgba(255,255,255,.2);padding:8px;text-align:left;font-size:11px}
+        th{background:#f97316;color:#fff}
+    </style>
+</head>
+<body>
+
+<h1>Mr.Zaafouri Abdelmalek 🚀</h1>
+<p class="sub">English Exam Pack · 30 Lessons</p>
+
+<div class="chips" id="chips"></div>
+<div id="content"></div>
+
+<script>
+var examData = {
+'1-1':{
+t:'Introducing Myself',
+i:'🧑‍🚀',
+g:'Verb to be, have got',
+w:'Letter',
+p:'Hello! My name is Adam and I am ten years old. I am from Tunisia, a beautiful country in North Africa. I live in a big and busy city called Sfax with my family. We have a nice house near the city centre. I have got one younger brother and one older sister. My brother\'s name is Youssef and he is seven years old. My sister\'s name is Amina and she is twelve years old. We are all pupils at Green Park Primary School, which is not far from our house. I am in Grade Five this year. My favourite subjects at school are English and Science because they are very interesting and fun. I don\'t like Maths very much because it is difficult and sometimes confusing for me. My favourite colour is blue, like the beautiful sea in summer. My favourite food is pizza with cheese and olives. My mother makes the best pizza in the world! In my free time, I enjoy playing football with my friends in the neighbourhood park. I also like reading adventure stories before I sleep every night. I am a cheerful boy and I always try to be kind to everyone. I am always happy to make new friends from different places.',
+m:['Adam\'s school subjects','Adam\'s personal information and hobbies','Adam\'s city and neighbourhood'],
+r:['Name','Age','Country','City','School','Grade','Brother\'s name','Sister\'s name','Favourite subjects','Favourite food','Hobby'],
+f:['Adam is nine years old.','Adam has got two brothers.','Adam likes Maths very much.','His favourite food is couscous.','Adam lives far from his school.'],
+ref:['What does "I" refer to in "I am from Tunisia"?','What does "they" refer to in "they are very interesting"?','What does "it" refer to in "it is difficult"?','What does "which" refer to in "which is not far"?'],
+o:'Do you think Adam is a happy boy? Why or why not? Use at least three details from the text to support your answer.',
+lang:{gw:['am','is','are','have','has','like','don\'t'],gf:'Hello! I ____ Adam. I ____ ten years old. I ____ got one brother. His name ____ Youssef. I ____ English and Science. I ____ like Maths.',ten:'Adam ____ (be) ten years old. He ____ (live) in Sfax. He ____ (have got) one brother. Adam ____ (like) English. He ____ (not like) Maths. Yesterday, he ____ (play) football.',re:['Hello, my name is Adam','I am ten years old and from Tunisia','I have got one brother and one sister','I like English and Science very much','I don\'t like Maths because it is hard']},
+wp:'Write a short letter to a new pen friend. Introduce yourself: your name, age, country, city, family members, what you like and don\'t like, and your favourite hobby. Write 50-70 words.'
+},
+'1-2':{
+t:'My Family',
+i:'👨‍👩‍👧',
+g:'Possessive adjectives',
+w:'Facebook Post',
+p:'Hello! My name is Lina and I am eleven years old. I live with my family in a quiet and beautiful neighbourhood in Tunis. There are six people in my family: my father, my mother, my two brothers, my little sister and me. My father is a doctor. He works in a big hospital near our house. He is very kind and always helps sick people. My mother is a teacher. She teaches English in a secondary school. She is patient and works very hard every day. My older brother, Karim, is fourteen years old. He is in Grade Nine. He is very good at Maths and he wants to become an engineer in the future. My younger brother, Youssef, is eight years old. He loves animals very much and he has got a small cat called Milo. The cat is white and very friendly. My little sister, Salma, is only four years old. She is very funny and she likes drawing colourful pictures. We all like spending time together at the weekend. Sometimes we go to the park or visit our grandparents in the village. I love my family very much because they always help me and make me happy.',
+m:['Lina\'s school life','Lina\'s family members and their jobs','Lina\'s hobbies'],
+r:['Father\'s job','Mother\'s job','Karim\'s age','Karim\'s dream','Youssef\'s pet','Salma\'s hobby'],
+f:['Lina has got two sisters.','Her father is a teacher.','Karim wants to become a doctor.','Youssef has got a dog called Milo.','The family never spends time together.'],
+ref:['What does "he" refer to in "He works in a hospital"?','What does "she" refer to in "She is patient"?','What does "them" refer to in "they help me"?','What does "our" refer to in "our grandparents"?'],
+o:'Do you think Lina has a happy family? Why? Use at least three details from the text.',
+lang:{gw:['my','his','her','our','their','is','are'],gf:'Lina lives with ____ family. ____ father is a doctor. ____ mother is a teacher. Karim is ____ older brother. They ____ very happy.',ten:'Lina ____ (be) eleven. She ____ (live) with family. Her father ____ (work) in hospital. Her mother ____ (teach) English. They ____ (go) to park.',re:['Hello, my name is Lina','I live with my family in Tunis','My father is a doctor','My mother is a teacher','I love my family very much']},
+wp:'Write a Facebook post about your family. Include: how many people, what parents do, what siblings like, and why you love them. Write 50-70 words.'
+},
+'1-3':{
+t:'My Hobbies',
+i:'🎨',
+g:'Present simple, adverbs of frequency',
+w:'Article',
+p:'Hello! My name is Youssef and I am eleven years old. I have got many hobbies that make me very happy. I love sports, especially football. I play football with my friends three times a week in the park near my house. We always have a great time playing together. I also enjoy swimming in summer because it is refreshing and fun. In my free time, I like drawing and painting. I always keep a sketchbook in my school bag so I can draw whenever I want. My favourite subject at school is Art because I can express my ideas freely. I also like reading adventure books. I usually read before I sleep because it helps me relax. My favourite book is "Treasure Island". It is very exciting and full of adventures. I don\'t like playing video games for a long time because they are bad for my eyes. I sometimes play them at the weekend, but only for one hour. I never watch TV in the morning because I prefer listening to music. My hobbies make me happy and help me relax after a long day at school. I think it is important for everyone to have a hobby they enjoy.',
+m:['Youssef\'s school subjects','Youssef\'s hobbies','Youssef\'s favourite food'],
+r:['Football (frequency)','Swimming (season)','Drawing (frequency)','Reading (time)','Video games (frequency)','TV (frequency)'],
+f:['Youssef plays football every day.','He doesn\'t like reading.','He always plays games long.','His favourite book is Harry Potter.','He watches TV every morning.'],
+ref:['What does "it" refer to in "it is refreshing"?','What does "they" refer to in "they are bad"?','What does "them" refer to in "I play them"?','What does "my" refer to in "my hobbies"?'],
+o:'Do you think Youssef uses his free time well? Why? Give examples from the text.',
+lang:{gw:['always','usually','sometimes','never','like','likes','don\'t'],gf:'Youssef ____ plays football. He ____ swims in summer. He ____ draws. He ____ reads before sleep. He ____ like games.',ten:'Youssef ____ (have) hobbies. He ____ (play) football. He ____ (enjoy) swimming. He ____ (not like) games. Yesterday, he ____ (draw).',re:['Youssef has many hobbies','He loves playing football','He likes drawing and reading','He doesn\'t like video games','His hobbies make him happy']},
+wp:'Write a short article about your hobbies. Include: what hobbies, how often, what you like about them, and what you don\'t like. Write 60-80 words.'
+},
+'1-4':{
+t:'My Favourite Things',
+i:'⭐',
+g:'Question words',
+w:'Letter',
+p:'Hello! My name is Sara and I am eleven years old. Today I want to talk about my favourite things. My favourite colour is purple because it is calm and beautiful. I love wearing purple clothes, especially my purple scarf that my grandmother gave me. My favourite food is pasta with cheese. My mother cooks it every Friday and it is always delicious! My favourite drink is orange juice because it is fresh and sweet. My favourite animal is the dolphin. Dolphins are intelligent and friendly creatures. I saw a dolphin last summer at the beach and it was amazing! My favourite season is spring because the weather is warm and the flowers are colourful. My favourite subject at school is English. I like it because our teacher is kind and the lessons are fun. My favourite place is the beach. I go there with my family in summer. We swim, play games and watch the sunset together. I think favourite things are important because they make us feel happy and special every day.',
+m:['Sara\'s school subjects','Sara\'s favourite things','Sara\'s summer holiday'],
+r:['Colour','Food','Drink','Animal','Season','Subject','Place'],
+f:['Colour is blue.','Drink is apple juice.','Dolphins are lazy.','Season is summer.','Favourite things not important.'],
+ref:['What does "it" refer to in "it is delicious"?','What does "They" refer to in "They are intelligent"?','What does "there" refer to in "I go there"?','What does "us" refer to in "make us happy"?'],
+o:'Why are favourite things important? Use examples from the text and your own life.',
+lang:{gw:['What','Who','Where','When','Why','because'],gf:'____ is her colour? ____ does she like dolphins? ____ is her favourite place? ____ cooks pasta?',ten:'Sara ____ (be) eleven. She ____ (love) purple. Her mother ____ (cook) pasta. Last summer, Sara ____ (see) a dolphin.',re:['Sara has many favourite things','Her favourite colour is purple','She loves pasta and orange juice','Her favourite animal is the dolphin','Favourite things make us happy']},
+wp:'Write a letter about your favourite things. Include: colour, food, drink, animal, season, place, and why. Write 60-80 words.'
+}
+}; 
+var examData2 = {
+'2-1':{
+t:'My Morning Routine',
+i:'⏰',
+g:'Present simple (3rd person)',
+w:'Facebook Post',
+p:'Hello! My name is Omar and I am eleven years old. I want to tell you about my morning routine before school. I usually wake up at half past six every single day. I never wake up late because I don\'t want to miss the school bus. First, I wash my face and brush my teeth carefully in the bathroom. Then, I get dressed and go to the kitchen for breakfast. My mother always prepares breakfast for the whole family. We usually have bread with olive oil, cheese and a glass of warm milk. Sometimes we have eggs, but I don\'t like eggs very much. After breakfast, I pack my school bag and check my homework carefully. At quarter past seven, I leave the house and walk to the bus stop. The bus comes at half past seven exactly. It takes twenty minutes to get to school. I always sit next to my best friend Ali on the bus. We talk about football and our favourite cartoons together. School starts at eight o\'clock. I am never late because I follow my routine carefully every morning. I think a good morning routine helps me have a successful day.',
+m:['Omar\'s school subjects','Omar\'s morning routine','Omar\'s favourite food'],
+r:['Wake up time','After waking','Breakfast food','Leave house','Bus arrives','School starts'],
+f:['Wakes at seven.','Always eats eggs.','Bus comes quarter past seven.','Sits alone on bus.','School starts half past eight.'],
+ref:['What does "it" refer to in "It takes twenty minutes"?','What does "we" refer to in "we usually have bread"?','What does "my" refer to in "my school bag"?'],
+o:'Do you think Omar has a good morning routine? Why or why not?',
+lang:{gw:['wake','wakes','wash','washes','pack','packs','leave','leaves'],gf:'Omar ____ up at half past six. He ____ his face. His mother ____ breakfast. Omar ____ his bag. He ____ the house.',ten:'Omar ____ (be) eleven. He ____ (wake) early. His mother ____ (prepare) breakfast. Omar ____ (not like) eggs. Yesterday, he ____ (leave) early.',re:['Omar wakes up early','He washes his face','His mother prepares breakfast','He leaves the house','The bus takes him to school']},
+wp:'Write a Facebook post about your morning routine. Include: time, breakfast, transport, and one thing you always do. 50-70 words.'
+},
+'2-2':{
+t:'What Time Is It?',
+i:'🕐',
+g:'Telling time',
+w:'Diary Entry',
+p:'Hello! My name is Leila and I am eleven years old. Today I want to talk about time and my daily schedule. I always get up at seven o\'clock in the morning. At quarter past seven, I have breakfast with my family. We usually eat bread with jam and drink hot tea together. At half past seven, I brush my teeth and get dressed for school. I leave the house at quarter to eight because my school starts at eight o\'clock. At quarter past twelve, I have lunch at school with my friends. We finish school at half past three in the afternoon. At quarter to four, I arrive home and do my homework. At half past five, I watch cartoons for thirty minutes. At six o\'clock, I help my mother prepare dinner in the kitchen. We eat together at half past seven. At quarter to nine, I take a shower and get ready for bed. At nine o\'clock, I read a storybook in bed. I always sleep at half past nine. I think it is very important to have a regular schedule every day.',
+m:['Leila\'s school subjects','Leila\'s daily schedule','Leila\'s favourite food'],
+r:['7:00','7:15','7:30','7:45','12:15','3:30','9:30'],
+f:['Gets up at 7:30.','Leaves at eight.','Finishes quarter past three.','Reads at half past eight.','Sleeps at ten.'],
+ref:['What does "it" refer to in "it is important"?','What does "we" refer to in "we usually eat"?','What does "my" refer to in "my mother"?'],
+o:'Do you think Leila has a healthy schedule? Why?',
+lang:{gw:['at','past','to','half','quarter'],gf:'Leila gets up ____ seven. She has breakfast ____ quarter past seven. She leaves ____ quarter ____ eight. She sleeps ____ half past nine.',ten:'Leila ____ (be) eleven. She ____ (get) up at seven. She ____ (have) breakfast. She ____ (sleep) at nine thirty.',re:['Leila gets up at seven','She has breakfast','She goes to school','She sleeps at nine thirty']},
+wp:'Write a diary entry about your schedule. Include: time you get up, go to school, have lunch, and sleep. 50-70 words.'
+},
+'2-3':{
+t:'My School Day',
+i:'🏫',
+g:'Present simple, school subjects',
+w:'Diary Entry',
+p:'Hello! My name is Mehdi and I am eleven years old. I am a pupil at Ibn Sina Primary School. I want to tell you about my typical school day. I always wake up at half past six in the morning. I get dressed quickly and have a small breakfast. Then I walk to school with my neighbour, Sami. We arrive at school at twenty to eight. Our first lesson starts at eight o\'clock. On Mondays and Wednesdays, we have English. I love English because our teacher makes the lessons fun and interesting. On Tuesdays and Thursdays, we have Science. Science is interesting, but sometimes it is very difficult. We also have Maths every single day. I don\'t like Maths very much because it is confusing for me. At half past ten, we have a short break. We play in the schoolyard and eat snacks. At midday, we have lunch in the school canteen. The food is good, but my favourite meal is couscous on Fridays. School finishes at half past three. After school, I go home and do my homework. Then I play football with my friends. I enjoy my school day because I learn new things and see my friends.',
+m:['Mehdi\'s favourite food','Mehdi\'s typical school day','Mehdi\'s weekend activities'],
+r:['Wake up time','Arrive at school','Mondays subject','Tuesdays subject','Favourite meal','School finishes'],
+f:['Wakes at seven.','Goes alone.','Loves Maths.','Favourite meal pasta.','Finishes at four.'],
+ref:['What does "our" refer to?','What does "it" refer to in "it is confusing"?','What does "we" refer to in "we play"?'],
+o:'Do you think Mehdi enjoys his school day? Why?',
+lang:{gw:['wake','walk','have','love','finish','play'],gf:'Mehdi ____ up early. He ____ to school. They ____ English. He ____ English. School ____ at half past three. He ____ football.',ten:'Mehdi ____ (be) eleven. He ____ (go) to school. He ____ (have) English. He ____ (not like) Maths.',re:['Mehdi is a pupil','He wakes up early','His favourite subject is English','School finishes at three thirty']},
+wp:'Write a diary entry about your school day. Include: wake time, transport, favourite subject, and after-school. 60-80 words.'
+},
+'2-4':{
+t:'Weekend Plans',
+i:'📅',
+g:'Going to for future plans',
+w:'WhatsApp Message',
+p:'Hello! My name is Yasmine and I am eleven years old. I want to tell you about my weekend plans. This Saturday, I am going to visit my grandparents. They live in a small village near the mountains. I always enjoy going there because the air is fresh and the scenery is beautiful. My grandfather is going to take me to the farm. I am going to see the cows, sheep and chickens there. My grandmother is going to cook couscous for lunch because it is my favourite dish. On Sunday morning, I am going to do my homework carefully. Then, I am going to help my mother clean the house. In the afternoon, I am going to meet my friends at the park. We are going to ride our bikes and play games together. In the evening, I am going to read a book and go to bed early. I am very excited about the weekend because I am going to spend time with my family and friends.',
+m:['Yasmine\'s school day','Yasmine\'s weekend plans','Yasmine\'s favourite food'],
+r:['Saturday morning','Saturday lunch','Sunday morning','Sunday afternoon','Sunday evening'],
+f:['Visits uncle.','Grandparents in city.','Grandmother cooks pasta.','Meets friends Saturday.','Not excited.'],
+ref:['What does "they" refer to?','What does "it" refer to in "it is my favourite"?','What does "we" refer to?'],
+o:'Do you think Yasmine has a good weekend? Why?',
+lang:{gw:['am','is','are','going','visit','cook','meet'],gf:'Yasmine ____ going to visit. They ____ in a village. Grandmother ____ going to cook. Yasmine ____ going to meet friends.',ten:'Yasmine ____ (be) eleven. She ____ (visit) grandparents. She ____ (go) to village. She ____ (meet) friends.',re:['Yasmine is excited','She visits grandparents','She meets friends','She has fun']},
+wp:'Write a WhatsApp message about your weekend. Include: Saturday plans, Sunday plans, and why excited. 50-70 words.'
+},
+'3-1':{
+t:'In the Playground',
+i:'🎠',
+g:'There is/are, prepositions',
+w:'Blog Post',
+p:'Hello! My name is Amir and I am eleven years old. Today I want to describe my school playground. Our playground is very big and colourful. There is a large football field in the middle of the playground. There are four swings on the left side near the fence. Next to the swings, there is a tall red slide. The slide is very fast and all the children love it. There is also a roundabout near the main gate. It spins very quickly and makes us dizzy. There are two wooden benches under a big old tree. We sit there when we are tired after playing. There is a small sandpit next to the benches where the little children play. There are three basketball hoops at the far end of the playground. There is a climbing frame next to the basketball hoops. It is blue and yellow and very strong. Are there any flowers? No, there aren\'t any flowers, but there are many tall trees that give us shade. I love our playground because there are so many things to do and it is a happy place for everyone.',
+m:['Amir\'s school subjects','Amir\'s school playground','Amir\'s favourite sport'],
+r:['Football field','Swings','Slide','Benches','Sandpit','Basketball hoops','Climbing frame'],
+f:['Five swings.','Slide is blue.','Three benches.','Many flowers.','Frame next to sandpit.'],
+ref:['What does "it" refer to in "It spins"?','What does "there" refer to?','What does "they" refer to in "They are blue"?'],
+o:'Is Amir happy with his playground? Why?',
+lang:{gw:['is','are','some','any'],gf:'There ____ a playground. There ____ swings. There ____ a slide. Is there ____ sandpit? Are there ____ flowers?',ten:'There ____ (be) a field. There ____ (be) swings. The slide ____ (be) red. Children ____ (play).',re:['The playground is big','There is a field','There are swings','I love the playground']},
+wp:'Write a blog post about your playground. Include: what there is, where things are, and what you like. 60-80 words.'
+},
+'3-2':{
+t:'Let\'s Play Together',
+i:'⚽',
+g:'Suggestions, linkers',
+w:'Forum Post',
+p:'Hello! My name is Sami and I am eleven years old. During the break, my friends and I always play together in the school playground. My friend Ali loves football because it is exciting and fast. He always says, "Let\'s play football!" My friend Youssef likes basketball because it is fun and competitive. He says, "Let\'s play basketball near the hoops!" My best friend Lina doesn\'t like running very much. She prefers quiet games because she likes to relax. She says, "Let\'s play with the skipping rope. It\'s relaxing and easy." Our friend Omar enjoys the swings because they are high and exciting. He says, "Let\'s go on the swings!" Sometimes we can\'t agree because we all like different things. But we always find a solution together. We take turns and play different games every day. We like playing together because we are good friends and we always have fun.',
+m:['Sami\'s school','Playground games','Sami\'s food'],
+r:['Ali','Youssef','Lina','Omar'],
+f:['Ali likes basketball.','Lina loves running.','Omar enjoys slide.','Always agree.','Don\'t like playing.'],
+ref:['What does "it" refer to?','What does "they" refer to?','What does "we" refer to?'],
+o:'Do they solve problems well? Why?',
+lang:{gw:['and','but','because'],gf:'Ali loves football ____ it is exciting. Sami likes football, ____ he prefers other games. Lina likes quiet games ____ she likes to relax.',ten:'Sami ____ (play) with friends. Ali ____ (love) football. They ____ (take) turns.',re:['Sami plays with friends','Ali loves football','Lina likes quiet games','They take turns']},
+wp:'Write a forum post about your favourite game. Include: what, why, who, and a suggestion. 60-80 words.'
+},
+'3-3':{
+t:'Which Ride?',
+i:'🎡',
+g:'Which questions, preferences',
+w:'Review',
+p:'Hello! My name is Nour and I am eleven years old. Last Sunday, my family and I went to the amusement park. It was a special day because there were many exciting rides. There was a big Ferris wheel near the entrance. It was very high, but it was slow and relaxing. My little sister loved it because she could see the whole city. There was also a fast roller coaster. It was exciting, but a bit scary for me. My older brother wanted to ride it three times because he loves speed. There was a small carousel for young children with colourful horses. Near the carousel, there were bumper cars. They were fun and funny because we bumped into each other. My favourite ride was the water ride because it was refreshing on a hot day. We got wet but we laughed a lot. My father preferred the train ride because it was quiet and comfortable. In the evening, we were tired but very happy. I asked my brother, "Which ride did you like best?" He said, "I liked the roller coaster because it was the fastest!"',
+m:['Nour\'s school trip','Amusement park day','Nour\'s food'],
+r:['Ferris wheel','Roller coaster','Carousel','Bumper cars','Water ride','Train ride'],
+f:['Ferris wheel fast.','Brother rode once.','Water ride boring.','Nour preferred train.','Brother liked Ferris.'],
+ref:['What does "it" refer to?','What does "they" refer to?','What does "we" refer to?','What does "he" refer to?'],
+o:'Which ride would you like? Why?',
+lang:{gw:['which','because','but'],gf:'____ ride did Nour like? She liked water ____ it was refreshing. Roller coaster was exciting ____ scary.',ten:'Nour ____ (go) to park. She ____ (love) water ride. Her brother ____ (ride) coaster.',re:['Nour went to park','There was Ferris wheel','She loved water ride','It was refreshing']},
+wp:'Write a review of a ride. Include: name, appearance, opinion, and recommendation. 60-80 words.'
+},
+'3-4':{
+t:'It\'s Your Turn',
+i:'🔄',
+g:'Imperatives',
+w:'Instructions',
+p:'Hello! My name is Lina and I am eleven years old. Today I want to talk about playing fairly in the playground. During the break, many children want to use the swings and the slide. We follow many rules so everyone can play happily and safely. First, wait for your turn patiently. Don\'t push other children. Stand in a line and be patient. Second, don\'t stay too long on the swing if others are waiting. Count to twenty and let another child use it. Third, help younger children whenever you can. If a little boy or girl wants to play, let them go first sometimes. It is kind and respectful. When you play with a ball, don\'t throw it too hard because someone might get hurt. If someone falls down, help them get up and ask if they are okay. Before the bell rings, put all the toys back in the box. Don\'t leave them on the ground. Keep the playground clean and safe for everyone. These rules are very important because they make the playground a happy place.',
+m:['Lina\'s game','Playground rules','How to win'],
+r:['Rule 1','Rule 2','Rule 3','Rule 4','Rule 5'],
+f:['Push children.','Stay long on swing.','Throw ball hard.','Leave toys.','Rules not important.'],
+ref:['What does "them" refer to?','What does "it" refer to?','What does "your" refer to?'],
+o:'Are these rules fair? Why?',
+lang:{gw:['wait','don\'t','help','put','keep'],gf:'____ for your turn. ____ push. ____ younger children. ____ toys back. ____ playground clean.',ten:'Lina ____ (know) rules. Children ____ (wait). They ____ (help) younger.',re:['Wait for your turn','Don\'t push others','Help younger children','Put toys back']},
+wp:'Write playground rules. Include: what to do, what not to do, and sequence words. 50-70 words.'
+},
+'3-5':{
+t:'Safety First',
+i:'🦺',
+g:'Must/mustn\'t',
+w:'Poster',
+p:'Hello! My name is Omar and I am eleven years old. Today I want to talk about safety in the playground. Playgrounds can be dangerous if we don\'t follow the rules. You must wait for your turn on the slide. You mustn\'t push other children because they can fall and hurt themselves. You mustn\'t run near the swings because a moving swing can hit you. You must stand behind the yellow line and wait. You must wear proper shoes. You mustn\'t play barefoot because there might be glass or sharp stones. You mustn\'t climb the fence because it is very high and dangerous. If someone gets hurt, you must tell a teacher immediately. Don\'t move the injured friend. My father says, "Safety is not a game. Think before you play." I always remember these rules because they protect me and my friends.',
+m:['Omar\'s games','Safety rules','How to climb'],
+r:['Slide','Swings','Shoes','Fence','If hurt'],
+f:['Push on slide.','Run near swings.','Play barefoot.','Climb fence.','Move injured.'],
+ref:['What does "it" refer to?','What does "they" refer to?','What does "you" refer to?'],
+o:'Are safety rules important? Why?',
+lang:{gw:['must','mustn\'t'],gf:'You ____ wait. You ____ push. You ____ wear shoes. You ____ climb fence.',ten:'Omar ____ (know) rules. He ____ (follow) them. Teacher ____ (remind) children.',re:['Wait for your turn','Don\'t run near swings','Wear proper shoes','Tell a teacher if hurt']},
+wp:'Create a safety poster. Write 5-7 rules using must/mustn\'t. Include a title. 50-70 words.'
+}
+}; 
+var examData3 = {
+'4-1':{
+t:'Inviting Friends',
+i:'🎂',
+g:'Prepositions of time',
+w:'Invitation Card',
+p:'Hello! My name is Sara and I am eleven years old. My birthday is on Saturday, the 15th of March. I am very excited because I am going to have a big birthday party at my house. I want to invite all my friends to celebrate with me. The party is at my house on Jasmine Street, near the big supermarket. It starts at three o\'clock in the afternoon and ends at seven o\'clock in the evening. I am going to prepare beautiful invitation cards for all my friends. On each card, I will write the date, time and place clearly. My mother is going to bake a delicious chocolate cake for the party. My father is going to buy colourful balloons and decorations. My brother is going to organize fun games for everyone. I must send the invitations on Monday morning so my friends can prepare. I will give the cards to my classmates before the first lesson. I will also call my cousin Ahmed because he lives in another city. I hope all my friends can come to my party. We are going to have a wonderful time together with cake, games and music!',
+m:['Sara\'s cake','Party invitations','Sara\'s family'],
+r:['Birthday date','Start time','End time','Location','Mother\'s job','Father\'s job','Send day'],
+f:['Birthday Sunday.','Starts at four.','Mother buys balloons.','Send Friday.','Cousin lives nearby.'],
+ref:['What does "it" refer to?','What does "them" refer to?','What does "we" refer to?'],
+o:'Is Sara well prepared? Why?',
+lang:{gw:['on','at','in','to'],gf:'Birthday is ____ Saturday. Starts ____ three ____ afternoon. Give invitations ____ classmates.',ten:'Sara ____ (be) eleven. She ____ (prepare) cards. Mother ____ (bake) cake.',re:['Birthday is Saturday','Party at home','Starts at three','Send invitations Monday']},
+wp:'Create an invitation card. Include: date, time, place, activities, and who is invited. 50-70 words.'
+},
+'4-2':{
+t:'Decorating the House',
+i:'🎈',
+g:'Present progressive',
+w:'Description',
+p:'Hello! My name is Sara and I am eleven years old. Today is Friday, and tomorrow is my birthday party. My family and I are very busy right now. We are decorating the whole house for the party. My mother is hanging colourful balloons in the living room. She is standing carefully on a small ladder near the window. My father is putting a big golden banner on the wall. The banner says "Happy Birthday Sara!" in beautiful gold letters. My brother Ali is blowing up more balloons. He is sitting on the floor and using a small balloon pump. My little sister Amina is putting confetti on the dining table. She is carefully placing red, blue and yellow pieces around the plates. I am decorating the garden with ribbons and paper lanterns. I am tying colourful ribbons on the chairs and hanging lanterns from the trees. The garden looks very beautiful with all the flowers and decorations. We are all working together happily and having fun as a family. My mother says, "Good job everyone! The house is becoming ready." I am very excited because the decorations are so pretty.',
+m:['Sara\'s cake','Decorating house','Sara\'s school'],
+r:['Mother','Father','Ali','Amina','Sara'],
+f:['Mother hangs banner.','Father blows balloons.','Ali sits on chair.','Amina puts confetti on chairs.','Sara decorates living room.'],
+ref:['What does "she" refer to?','What does "it" refer to?','What does "we" refer to?'],
+o:'Is the family working well together? Why?',
+lang:{gw:['is','are','hanging','decorating'],gf:'Mother ____ hanging. Father ____ putting. They ____ working. Sara ____ decorating.',ten:'Mother ____ (hang). Father ____ (put). Sara ____ (decorate). They ____ (buy) decorations.',re:['Family is busy','Mother hangs balloons','Father puts banner','Sara decorates garden']},
+wp:'Describe decorating a room. Include: who, what each person is doing, and where things are. 60-80 words.'
+},
+'4-3':{
+t:'Preparing the Cake',
+i:'🍰',
+g:'Imperatives, sequence words',
+w:'Recipe',
+p:'Hello! My name is Sara and I am eleven years old. Today is Saturday morning, and my birthday party is in the afternoon. My mother and I are preparing my special birthday cake together in the kitchen. First, we put on our aprons and wash our hands carefully with soap. Second, we gather all the ingredients on the table: flour, sugar, eggs, butter, milk and chocolate. Then, my mother mixes the flour and sugar together in a big mixing bowl. After that, I add the eggs and soft butter to the mixture. We mix everything together slowly with a wooden spoon until it is smooth. Then, we pour the mixture carefully into a round cake tin. My mother puts the tin gently into the hot oven. She says, "Don\'t open the oven door. Be patient and wait." We wait for thirty long minutes while the kitchen smells wonderful. After that, we take the golden cake out of the oven carefully. We let it cool down for fifteen minutes. Finally, we decorate the cake with chocolate cream and fresh strawberries. I write "Happy Birthday Sara" on the top with white cream. My mother says, "You did a great job!" I am very proud of our beautiful cake.',
+m:['Party games','Preparing cake','Sara\'s food'],
+r:['First','Second','Then','After that','Finally'],
+f:['Prepare evening.','Use rice.','Open oven quickly.','Decorate with lemon.','Write with red cream.'],
+ref:['What does "we" refer to?','What does "it" refer to?','What does "she" refer to?'],
+o:'Do they work well together? Why?',
+lang:{gw:['first','second','then','finally'],gf:'____, wash hands. ____, gather ingredients. ____, mix. ____, decorate.',ten:'Sara ____ (prepare) cake. She ____ (mix) ingredients. Mother ____ (put) tin in oven.',re:['Wash hands','Gather ingredients','Mix ingredients','Decorate the cake']},
+wp:'Write a recipe. Include: ingredients, steps in order, and imperative verbs. 60-80 words.'
+},
+'4-4':{
+t:'Let\'s Have a Party',
+i:'🎉',
+g:'Suggestions, present progressive',
+w:'Facebook Post',
+p:'Hello! My name is Sara and I am eleven years old. Today is my birthday, and the party is finally here! I am so happy and excited. My friends are arriving at three o\'clock in the afternoon. The house looks beautiful with all the decorations. The colourful balloons are floating near the ceiling, and the golden banner is shining on the wall. My mother is bringing the delicious chocolate cake from the kitchen carefully. It has fresh strawberries on top and looks amazing. My father is taking lots of photos of everyone at the party. My friends are playing happily in the garden. Ali and Youssef are playing football together. Lina and Amina are jumping with a skipping rope. Omar is drawing pictures with coloured chalk on the ground. Everyone is laughing and having a wonderful time. I say to my friends, "Let\'s play musical chairs!" My brother Ali says, "Let\'s dance to the music instead!" We all agree to dance because it is more fun. The music is loud and everyone is clapping and dancing. My mother says, "Let\'s eat the cake!" I am smiling because this is the best birthday party ever!',
+m:['Sara\'s school','Birthday party','Sara\'s music'],
+r:['Mother','Father','Ali and Youssef','Lina and Amina','Omar'],
+f:['Party Sunday.','Cake vanilla.','Sara sad.','Friends inside.','No dancing.'],
+ref:['What does "it" refer to?','What does "we" refer to?','What does "everyone" refer to?'],
+o:'Is the party successful? Why?',
+lang:{gw:['Let\'s','and','but','because'],gf:'____ play musical chairs! They dance ____ it is fun. They are tired ____ happy.',ten:'Friends ____ (arrive). They ____ (play). Mother ____ (bring) cake.',re:['Today is birthday','Friends arrive','They play games','They eat cake']},
+wp:'Write about a party. Include: whose party, what people were doing, and how you felt. 50-70 words.'
+},
+'4-5':{
+t:'Cleaning Up',
+i:'🧹',
+g:'Present progressive, imperatives',
+w:'Instructions',
+p:'Hello! My name is Sara and I am eleven years old. The birthday party is over, and now we are cleaning up the house. The house and the garden are very messy after the party, so everyone is helping. My mother is washing the dirty dishes in the kitchen. She is using warm water and soap to clean them. My father is collecting all the rubbish from the tables. He is putting empty bottles and paper plates into big black bags. My brother Ali is sweeping the floor in the living room carefully. He is moving slowly around the chairs and tables. My little sister Amina is picking up the balloons from the floor. She is putting them carefully in a box to keep for another party. I am tidying the garden outside. I am picking up confetti from the grass and putting the chairs back against the wall. My cousin Omar is helping me with the heavy boxes. He is carrying them to the garage one by one. My father says, "Good work everyone! Let\'s finish quickly and rest." We are all tired but happy because the house is clean again.',
+m:['Cake','Cleaning up','Friends'],
+r:['Mother','Father','Ali','Amina','Sara','Omar'],
+f:['Mother sweeps.','Father washes dishes.','Amina throws balloons.','Sara cleans living room.','Family sad.'],
+ref:['What does "she" refer to?','What does "them" refer to?','What does "we" refer to?'],
+o:'Is cleaning after a party important? Why?',
+lang:{gw:['wash','collect','sweep','tidy','carry'],gf:'____ dishes. ____ rubbish. ____ floor. ____ garden. ____ boxes.',ten:'Mother ____ (wash). Father ____ (collect). Sara ____ (tidy). Omar ____ (carry).',re:['Party over','Mother washes','Father collects','Sara tidies']},
+wp:'Write cleaning instructions. Include: what to do first, second, then, and finally. 50-70 words.'
+},
+'5-1':{
+t:'Food and Drinks',
+i:'🍔',
+g:'Polite requests, How much/many',
+w:'Menu',
+p:'Hello! My name is Yasmine and I am eleven years old. Today I am at a café with my family. We are sitting at a table near the window with a nice view. The waiter is coming to take our order now. The waiter smiles and says, "Good afternoon! Can I help you?" My father replies, "Yes, please. I would like a chicken sandwich and a glass of fresh orange juice." My mother says, "I would like a green salad with tomatoes and cucumbers. How much is the soup today?" The waiter answers politely, "The soup is three dinars." My mother says, "Okay, I would like a bowl of soup, please." My little brother Ali is very hungry. He says loudly, "I would like a pizza with cheese and olives!" My sister Amina says, "I would like a fruit salad. How many strawberries are there?" The waiter answers, "There are five fresh strawberries." Amina smiles and says, "Perfect!" I would like a fish dish with rice and a cold lemonade. The food is delicious and the service is excellent.',
+m:['Yasmine\'s school','Ordering food','Recipes'],
+r:['Father','Mother','Ali','Amina','Yasmine'],
+f:['Waiter says morning.','Father orders fish.','Soup five dinars.','Yasmine orders pizza.','Service bad.'],
+ref:['What does "we" refer to?','What does "it" refer to?','What does "he" refer to?'],
+o:'Is the family enjoying their meal? Why?',
+lang:{gw:['would','can','how','much','many'],gf:'____ I help you? I ____ like a sandwich. ____ much is soup? How ____ strawberries?',ten:'Yasmine ____ (sit) at café. Father ____ (order). They ____ (eat).',re:['At café','Waiter takes order','Father orders','Everyone happy']},
+wp:'Create a menu. Include: 4 dishes with prices, 3 drinks, and polite phrases. 50-70 words.'
+},
+'5-2':{
+t:'Preparing Meals',
+i:'🍳',
+g:'Imperatives, sequence words',
+w:'Recipe',
+p:'Hello! My name is Yasmine and I am eleven years old. Today I am helping my mother prepare couscous, our favourite Tunisian dish. We eat this special dish every Friday as a family. First, we wash our hands and put on our aprons. Second, we prepare all the vegetables: carrots, potatoes, tomatoes and onions. Then, my mother cuts the vegetables into small pieces carefully. She is always very careful with the sharp knife. After that, we put the vegetables in a big pot with water and spices. The water is boiling slowly on the stove. Then, we add the couscous to the steamer on top. We cook it slowly for about one hour. The whole kitchen smells absolutely wonderful. After that, we prepare the special tomato sauce. We mix tomato paste with a little water and olive oil. My mother adds salt and pepper to make it tasty. Finally, we put the couscous on a large plate and pour the sauce on top. My father says, "This couscous is delicious! Yasmine, you are a great cook." I am very happy because I helped my mother.',
+m:['School','Preparing couscous','Restaurant'],
+r:['First','Second','Then','After that','Finally'],
+f:['Prepare with father.','Use rice.','Cook two hours.','Father says not good.'],
+ref:['What does "she" refer to?','What does "it" refer to?','What does "we" refer to?'],
+o:'Does Yasmine enjoy cooking? Why?',
+lang:{gw:['first','second','then','finally'],gf:'____, wash hands. ____, prepare vegetables. ____, cook. ____, serve.',ten:'Yasmine ____ (help) mother. They ____ (cook) couscous. Father ____ (say) it is good.',re:['Wash hands','Prepare vegetables','Cook slowly','Add sauce']},
+wp:'Write a recipe. Include: ingredients, steps, and imperative verbs. 60-80 words.'
+},
+'5-3':{
+t:'Eating Together',
+i:'🍽️',
+g:'Imperatives, prohibitions',
+w:'Rules',
+p:'Hello! My name is Yasmine and I am eleven years old. In my family, we always eat together on Fridays. It is a very special time for all of us. My grandmother always says, "Eating together is important because it brings the family closer." We follow many rules at the table to be polite. First, you must wash your hands before you sit. Second, don\'t start eating before everyone is ready. Wait for the oldest person to begin first. Third, don\'t talk with your mouth full of food. It is very impolite. Don\'t put your elbows on the table. Sit properly and don\'t play with your food. If you want something, say "Please pass the bread" politely. Don\'t reach across the table because it is rude. At the end of the meal, we always thank my mother. She works very hard to prepare delicious food. We say, "Thank you, Mum. The food was delicious." Then we help her clean the table together.',
+m:['Food','Table manners','Cooking'],
+r:['Before eating','Starting','During meal','At end'],
+f:['Eat daily.','Start early.','Talk with mouth full.','Reach across.','Never thank mother.'],
+ref:['What does "it" refer to?','What does "she" refer to?','What does "we" refer to?'],
+o:'Are table manners important? Why?',
+lang:{gw:['must','mustn\'t','don\'t'],gf:'You ____ wash hands. ____ start early. ____ talk with mouth full. ____ thank mother.',ten:'Family ____ (eat) together. Yasmine ____ (wash) hands. They ____ (thank) mother.',re:['Wash hands','Wait for everyone','Don\'t talk with mouth full','Thank mother']},
+wp:'Write table manners. Include: must do, mustn\'t do, and polite phrases. 50-70 words.'
+},
+'5-4':{
+t:'At the Restaurant',
+i:'🍝',
+g:'Polite requests, offers',
+w:'Dialogue',
+p:'Hello! My name is Yasmine and I am eleven years old. Last Saturday, my family and I went to a new restaurant in the city centre. It was a special occasion because it was my father\'s birthday. The waiter welcomed us warmly at the door. He said, "Good evening! Welcome to our restaurant. Can I help you?" My father replied, "Yes, we have a reservation for four people." The waiter showed us to a nice table near the window. The menu was long and had many different dishes. There were grilled fish, pasta, pizza, salads and traditional Tunisian dishes. The waiter asked, "Would you like something to drink first?" My mother said, "I would like a glass of mint tea, please." My father ordered a strong coffee without sugar. For the main course, my father chose grilled fish with vegetables. My mother ordered a fresh chicken salad. My little brother Ali chose pizza with extra cheese. I ordered pasta with tomato sauce and black olives. The food was absolutely delicious. The waiter was very friendly and helpful. We had a wonderful evening together.',
+m:['School','Restaurant meal','Cooking'],
+r:['Father drink','Mother drink','Father main','Mother main','Ali food','Yasmine food'],
+f:['Went Sunday.','Reservation six.','Mother coffee.','Yasmine pizza.','Waiter unfriendly.'],
+ref:['What does "he" refer to?','What does "us" refer to?','What does "it" refer to?'],
+o:'Did they enjoy the meal? Why?',
+lang:{gw:['can','would','like','some'],gf:'____ I help you? I ____ like pasta. ____ you like dessert? Would you like ____ tea?',ten:'Yasmine ____ (go) to restaurant. She ____ (order) pasta. They ____ (have) a good time.',re:['Went to restaurant','Waiter welcomed','Ordered food','Food was delicious']},
+wp:'Write a dialogue between waiter and customer. Include: greeting, request, and ending. 60-80 words.'
+},
+'5-5':{
+t:'Going on a Picnic',
+i:'🧺',
+g:'How many/much',
+w:'Email',
+p:'Hello! My name is Yasmine and I am eleven years old. Tomorrow is Sunday, and my family is going on a picnic to the park. We are all very excited because we love spending time in nature. My mother is preparing the picnic basket right now. She is packing sandwiches, fresh fruit and delicious cakes. She asks, "How many sandwiches do we need?" My father answers, "We need six sandwiches because we are six people." My mother also packs four red apples, three bananas and some sweet grapes. She is also preparing the drinks. She asks, "How much water do we need?" My father says, "We need two big bottles of water and one bottle of orange juice." My mother agrees and puts everything carefully in the basket. My little brother Ali is packing the picnic blanket. He is choosing a big red blanket. My sister Amina is putting plates, cups and spoons in a bag. She is counting them carefully: six plates, six cups and six spoons. I am packing my camera because I want to take photos. We are all very happy and we can\'t wait for tomorrow.',
+m:['School','Preparing picnic','Recipes'],
+r:['Sandwiches','Apples','Water','Blanket','Camera'],
+f:['Picnic Saturday.','Five sandwiches.','Three bottles.','Ali packs plates.','Yasmine takes kite.'],
+ref:['What does "she" refer to?','What does "them" refer to?','What does "we" refer to?'],
+o:'Are they well prepared? Why?',
+lang:{gw:['how','many','much','some'],gf:'____ many sandwiches? ____ much water? We need ____ sandwiches and ____ water.',ten:'Family ____ (prepare) picnic. Mother ____ (pack) food. They ____ (go) tomorrow.',re:['Preparing picnic','Mother packs food','Father helps','Yasmine takes camera']},
+wp:'Write an email about a picnic. Include: where, food, drinks, and activities. 60-80 words.'
+},
+'5-6':{
+t:'Food Across the World',
+i:'🌍',
+g:'Adjectives and nouns',
+w:'Article',
+p:'Hello! My name is Yasmine and I am eleven years old. At school, we are learning about food from different countries around the world. It is very interesting because every country has its own special dishes. My teacher says, "Food tells us a lot about a country\'s culture and history." She shows us beautiful pictures of famous dishes. First, we learn about Italy. The most famous Italian dish is pizza. It is round, flat and topped with tomato sauce, cheese and vegetables. It is delicious and popular all over the world. Second, we learn about Japan. Sushi is a traditional Japanese dish made with rice and fresh fish. It is healthy and very beautiful to look at. Third, we learn about Morocco. Couscous is a North African dish made with small grains, vegetables and meat. It is warm and comforting. Then, we learn about India. Curry is a spicy dish made with meat, vegetables and many spices. It is rich and colourful. Finally, we learn about Mexico. Tacos are made with corn tortillas filled with meat, beans and cheese. They are tasty and fun to eat. I want to try all these dishes one day!',
+m:['Restaurant','World foods','Cooking'],
+r:['Italy','Japan','Morocco','India','Mexico'],
+f:['Pizza from Japan.','Sushi chicken.','Couscous India.','Curry sweet.','Tacos rice.'],
+ref:['What does "it" refer to?','What does "she" refer to?','What does "they" refer to?'],
+o:'Which dish would you try? Why?',
+lang:{gw:['delicious','healthy','spicy','tasty'],gf:'Pizza is ____. Sushi is ____. Curry is ____. Tacos are ____.',ten:'Yasmine ____ (learn) about food. She ____ (want) to try. Teacher ____ (show) pictures.',re:['Learning food','Pizza Italian','Sushi Japanese','Couscous Moroccan']},
+wp:'Write about a dish. Include: name, origin, ingredients, and adjectives. 60-80 words.'
+}
+}; 
+var examData4 = {
+'6-1':{
+t:'Means of Transport',
+i:'🚗',
+g:'Adverbs of frequency, prepositions',
+w:'Survey',
+p:'Hello! My name is Karim and I am eleven years old. I want to tell you about different means of transport I use in my daily life. Every day, I go to school by bus. I always take the bus at half past seven in the morning. The bus stop is on Green Street, at the corner near the bakery. I usually sit next to my best friend Ali on the bus. We talk and look out of the window together. Sometimes, my father takes me to school by car when he is not busy. He drives carefully and we listen to music in the car. I never go to school by bike because the road is too busy and dangerous for children. On Fridays, we visit my grandmother in another town. We always go by train because it is fast and comfortable. The train station is in the city centre near the market. We buy our tickets before getting on the train. In summer, we sometimes travel by plane for our holidays. Last summer, we flew to Istanbul in Turkey. The plane was very big and exciting. I sat next to the window and looked at the clouds. I think the bus is the most practical transport for school because it is cheap and safe for students.',
+m:['Karim\'s school subjects','Different means of transport','Karim\'s favourite food'],
+r:['Daily transport','Sometimes transport','Friday transport','Summer transport','Bus stop location'],
+f:['Karim goes by train daily.','Bus stop on Blue Street.','Always goes by bike.','Train is slow.','Flew to Paris last summer.'],
+ref:['What does "we" refer to in "We talk"?','What does "it" refer to in "it is cheap"?','What does "she" refer to in "She lives in another town"?','What does "there" refer to?'],
+o:'Do you think the bus is a good transport for school? Why or why not?',
+lang:{gw:['by','in','on','at','always','usually','sometimes','never'],gf:'Karim goes to school ____ bus. He ____ takes the bus. The stop is ____ Green Street. ____, his father takes him ____ car. He ____ goes by bike.',ten:'Karim ____ (be) eleven. He ____ (go) by bus. His father ____ (drive) sometimes. Last Friday, they ____ (visit) grandmother. Last summer, Karim ____ (fly).',re:['Karim goes to school by bus','He always takes the bus early','Sometimes his father drives him','On Fridays they visit grandmother','In summer they travel by plane']},
+wp:'Write a survey about transport. Include: 3 questions, 2 possible answers each, and a conclusion. 50-70 words.'
+},
+'6-2':{
+t:'At the Train Station',
+i:'🚂',
+g:'W/h questions',
+w:'Dialogue',
+p:'Hello! My name is Karim and I am eleven years old. Last Friday, my father and I went to the train station. We were going to visit my grandmother in Sousse, a beautiful city by the sea. The train station was very busy with many travellers carrying bags. My father looked at the departure board carefully. He said, "Our train leaves at ten o\'clock from platform three." I asked him, "Where is platform three?" He pointed to the right and said, "It is next to the ticket office." We walked to the platform and waited patiently. A man was selling tickets near the platform. I asked him, "How much is a ticket to Sousse?" He answered, "It is seven dinars for adults and four dinars for children." My father bought two tickets for us. When the train arrived, we got on quickly. I found two comfortable seats near the window. The train was clean and comfortable. I didn\'t feel tired because I was very excited about the journey. During the trip, I looked out of the window. I saw green fields, small villages and beautiful mountains. My father said, "The train is a good way to travel because you can relax and enjoy the view." We arrived in Sousse at half past eleven. My grandmother was waiting for us with a big smile.',
+m:['Karim\'s school trip','Journey by train','How to buy tickets'],
+r:['Destination','Departure time','Platform','Adult price','Child price','Arrival time'],
+f:['Went Saturday.','Platform five.','Ticket ten dinars.','Karim felt tired.','Arrived at twelve.'],
+ref:['What does "it" refer to in "It is next to the office"?','What does "he" refer to in "He pointed"?','What does "she" refer to in "She was waiting"?','What does "there" refer to?'],
+o:'Do you think travelling by train is good? Why or why not?',
+lang:{gw:['where','how','when','what','next'],gf:'____ is platform three? ____ much is a ticket? ____ does the train leave? It is ____ to the office.',ten:'Karim ____ (go) to station. The train ____ (leave) at ten. They ____ (buy) tickets. Karim ____ (sit) near window.',re:['Karim went to the train station','The train left at ten o\'clock','They bought two tickets','Karim sat near the window','They arrived at half past eleven']},
+wp:'Write a dialogue between passenger and ticket officer. Include: questions, answers, and polite requests. 60-80 words.'
+},
+'6-3':{
+t:'At the Airport',
+i:'✈️',
+g:'May, Would you like...?',
+w:'Conversation',
+p:'Hello! My name is Karim and I am eleven years old. Last summer, my family and I travelled to Istanbul by plane. It was my first time at the airport, and I was very excited. The airport was huge and very busy with people from many countries. First, we went to the check-in desk. The officer asked, "May I see your passports, please?" My father gave her all the passports. She smiled and said, "Thank you. How many bags are you checking in?" My father answered, "Three bags." Then, we went through security. We put our bags on a special machine. The officer said, "Please remove your shoes and belts." We followed the instructions carefully. After that, we waited in the departure lounge. There were many shops and restaurants there. My mother asked, "Would you like something to eat?" I said, "Yes, please. I would like a sandwich and orange juice." When it was time to board, the attendant said, "May I see your boarding pass?" We showed our passes and walked to the plane. The plane was very big and comfortable. I sat next to the window and looked at the clouds. The flight took two hours. When we landed in Istanbul, I was very happy. It was a wonderful experience.',
+m:['Karim\'s school trip','First airport experience','Karim\'s favourite food'],
+r:['Check-in action','Security action','Lounge action','Boarding action','Flight duration'],
+f:['Travelled to Paris.','Checked five bags.','Mother asked about tea.','Flight took three hours.','Sat next to father.'],
+ref:['What does "she" refer to in "She smiled"?','What does "them" refer to in "put them"?','What does "it" refer to in "It was wonderful"?','What does "there" refer to?'],
+o:'Do you think Karim enjoyed his first flight? Why?',
+lang:{gw:['may','would','like','some','your'],gf:'____ I see ____ passport? ____ you ____ something to eat? I would ____ a sandwich.',ten:'Karim ____ (travel) by plane. He ____ (go) to check-in. The officer ____ (ask) for passports. Karim ____ (eat) a sandwich.',re:['Karim travelled to Istanbul','They checked in three bags','They went through security','Karim ate a sandwich','The flight took two hours']},
+wp:'Write a conversation between airport officer and passenger. Include: polite requests and offers. 60-80 words.'
+},
+'6-4':{
+t:'Travel Behaviour',
+i:'🚌',
+g:'Always/never, imperatives',
+w:'Blog Post',
+p:'Hello! My name is Karim and I am eleven years old. Today I want to talk about good behaviour on public transport. Every morning, I take the bus to school. I always follow the rules carefully. First, I wait in line at the bus stop. I never push other people because it is dangerous and impolite. Second, I always let older people sit first. If there is an old woman or a pregnant lady, I give her my seat. My father says, "Always be kind and respectful." On the bus, I never shout or run. I sit quietly and look out of the window. I don\'t eat on the bus because it is not clean. I always keep my bag on my lap so others can sit. When I travel by train, I always buy a ticket before getting on. I never put my feet on the seat because it is dirty. I put my luggage on the rack above. If I listen to music, I always use earphones so I don\'t disturb others. When I travel by plane, I always fasten my seatbelt when the sign is on. I never use my phone during take-off. I listen to the flight attendants carefully. Good travel behaviour is important because it makes the journey pleasant for everyone.',
+m:['Karim\'s favourite transport','Good behaviour on transport','How to buy tickets'],
+r:['Bus always','Bus never','Train always','Train never','Plane always','Plane never'],
+f:['Pushes people.','Eats on bus.','Feet on seat.','No earphones.','Phone during take-off.'],
+ref:['What does "them" refer to in "give them my seat"?','What does "it" refer to in "it is dangerous"?','What does "them" refer to in "I listen to them"?'],
+o:'Do you think Karim is a good traveller? Why?',
+lang:{gw:['always','never','usually','wait','give','put'],gf:'Karim ____ waits in line. He ____ pushes. He ____ gives his seat. He ____ eats on bus. He ____ uses earphones.',ten:'Karim ____ (be) eleven. He ____ (take) bus daily. He ____ (not push) people. Yesterday, he ____ (give) his seat.',re:['Karim always follows rules','He waits in line','He gives his seat','He never eats on bus','Good behaviour is important']},
+wp:'Write a blog post about good travel behaviour. Include: always do, never do, and why important. 60-80 words.'
+},
+'6-5':{
+t:'Road Safety',
+i:'🚦',
+g:'Must/mustn\'t, imperatives',
+w:'Poster',
+p:'Hello! My name is Karim and I am eleven years old. Today I want to talk about road safety. Roads can be very dangerous if we are not careful. First, pedestrians must walk on the pavement. They mustn\'t walk in the middle of the road because cars move very fast. Second, you must cross at the pedestrian crossing. Look left, then right, then left again before crossing. Don\'t run across the road. Walk quickly but don\'t rush. You mustn\'t cross between parked cars because drivers can\'t see you. Third, when you ride a bicycle, you must wear a helmet. The helmet protects your head if you fall. You mustn\'t ride on the main road if you are under twelve years old. At night, you must wear bright clothes so drivers can see you clearly. Don\'t use your phone when crossing the road. Pay attention to traffic lights. Red means stop, green means go, and yellow means wait. My teacher always says, "Road safety is everyone\'s responsibility." I remember these rules every day because they protect me and my friends.',
+m:['Karim\'s favourite bike','Road safety rules','How to drive'],
+r:['Walking must','Walking mustn\'t','Crossing must','Cycling must','At night must'],
+f:['Walk middle.','Cross between cars.','No helmet.','Yellow means go.','Use phone crossing.'],
+ref:['What does "they" refer to in "they must walk"?','What does "it" refer to in "protects your head"?','What does "you" refer to?','What does "them" refer to?'],
+o:'Are road safety rules important? Why?',
+lang:{gw:['must','mustn\'t','don\'t','look','wear'],gf:'You ____ walk on pavement. You ____ walk in middle. ____ left and right. ____ run. ____ a helmet. ____ use phone.',ten:'Karim ____ (be) eleven. He ____ (know) rules. He ____ (cross) safely. Yesterday, he ____ (wear) a helmet.',re:['Roads can be dangerous','Walk on pavement','Cross at crossing','Wear a helmet','Don\'t use phone']},
+wp:'Create a road safety poster. Write 5-7 rules using must/mustn\'t. Include a title. 50-70 words.'
+},
+'6-6':{
+t:'Car Free Day',
+i:'🚲',
+g:'Must/mustn\'t, suggestions',
+w:'Speech',
+p:'Hello! My name is Karim and I am eleven years old. Today I want to talk about a special event called Car Free Day. It happens once a year, usually in September. On Car Free Day, cars are not allowed in the city centre. People mustn\'t drive their cars on the main streets. Instead, they must walk, ride bicycles or use public transport. The city becomes quiet and peaceful without cars. Many people love Car Free Day because the air is much cleaner. There is less pollution because there are no car fumes in the air. Children can play safely in the streets. Families ride bikes together and enjoy the fresh air. Our school always participates in Car Free Day. The headteacher says, "You must come to school on foot or by bike. You mustn\'t come by car." My father usually drives me to school, but on Car Free Day we walk together. It is a nice change because we can talk and see our neighbours. There are also many fun activities in the city. Musicians play in the streets and artists paint pictures. There are games for children and healthy food stalls. I think every city should have Car Free Day more often, not just once a year. It is good for our health and for the environment.',
+m:['Karim\'s favourite car','Car Free Day benefits','How to ride a bike'],
+r:['Frequency','Must do','Mustn\'t do','Benefits','School rule'],
+f:['Happens twice.','People must drive.','Air dirtier.','Father drives.','Bad idea.'],
+ref:['What does "it" refer to in "It happens once"?','What does "they" refer to in "they must walk"?','What does "there" refer to in "There is less pollution"?','What does "we" refer to?'],
+o:'Do you think Car Free Day is a good idea? Why?',
+lang:{gw:['must','mustn\'t','should','can'],gf:'People ____ drive cars. They ____ walk or bike. Children ____ play safely. We ____ come by car.',ten:'Car Free Day ____ (happen) yearly. People ____ (not drive). Karim and father ____ (walk). The air ____ (be) cleaner.',re:['Car Free Day happens yearly','Cars are not allowed','People walk or bike','The air is cleaner','Every city should have it']},
+wp:'Write a speech about Car Free Day. Include: what, must/mustn\'t, why good, and suggestion (Let\'s...). 60-80 words.'
+}
+};
+
+Object.assign(examData, examData2, examData3, examData4);
+
+var modules = [
+{id:1,icon:'🧑‍🚀',title:'M1',lessons:['Introducing Myself','My Family','My Hobbies','My Favourite Things']},
+{id:2,icon:'⏰',title:'M2',lessons:['My Morning Routine','What Time Is It?','My School Day','Weekend Plans']},
+{id:3,icon:'🎠',title:'M3',lessons:['In the Playground','Let\'s Play Together','Which Ride?','It\'s Your Turn','Safety First']},
+{id:4,icon:'🎂',title:'M4',lessons:['Inviting Friends','Decorating the House','Preparing the Cake','Let\'s Have a Party','Cleaning Up']},
+{id:5,icon:'🍔',title:'M5',lessons:['Food and Drinks','Preparing Meals','Eating Together','At the Restaurant','Going on a Picnic','Food Across the World']},
+{id:6,icon:'🚗',title:'M6',lessons:['Means of Transport','At the Train Station','At the Airport','Travel Behaviour','Road Safety','Car Free Day']}
+];
+
+var currentKey = null;
+
+function renderChips() {
+    var chips = document.getElementById('chips');
+    chips.innerHTML = '<div class="chip active" onclick="filterModule(0,this)">All</div>';
+    for (var i = 0; i < modules.length; i++) {
+        (function(idx) {
+            var c = document.createElement('div');
+            c.className = 'chip';
+            c.textContent = modules[idx].icon + ' ' + modules[idx].title;
+            c.onclick = function() { filterModule(idx + 1, c); };
+            chips.appendChild(c);
+        })(i);
+    }
+}
+
+function filterModule(id, chip) {
+    var chips = document.querySelectorAll('.chip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.remove('active');
+    chip.classList.add('active');
+    renderHome(id);
+}
+
+function renderHome(filterId) {
+    var content = document.getElementById('content');
+    content.innerHTML = '';
+    for (var i = 0; i < modules.length; i++) {
+        if (filterId !== 0 && modules[i].id !== filterId) continue;
+        for (var j = 0; j < modules[i].lessons.length; j++) {
+            var key = modules[i].id + '-' + (j + 1);
+            if (!examData[key]) continue;
+            (function(k, m, l) {
+                var card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = '<div class="card-icon">' + m.icon + '</div><div class="card-title">' + m.title + ' · L' + (l + 1) + '</div><div class="card-sub">' + m.lessons[l] + '</div>';
+                card.onclick = function() { openExam(k); };
+                content.appendChild(card);
+            })(key, modules[i], j);
+        }
+    }
+}
+
+function openExam(key) {
+    currentKey = key;
+    var exam = examData[key];
+    var content = document.getElementById('content');
+    content.innerHTML = '';
+    var back = document.createElement('button');
+    back.id = 'backBtn';
+    back.textContent = '← Back';
+    back.onclick = function() { renderChips(); renderHome(0); };
+    content.appendChild(back);
+    var box = document.createElement('div');
+    box.className = 'exam-box';
+    var html = '<h3>' + exam.i + ' ' + exam.t + '</h3>';
+    html += '<p style="color:#fbbf24;font-size:10px;">Prepared by Mr.Zaafouri Abdelmalek</p>';
+    html += '<div class="passage">' + exam.p + '</div>';
+    html += '<h3>A. What is the text about?</h3>';
+    html += '<p>a. ' + exam.m[0] + '</p><p>b. ' + exam.m[1] + '</p><p>c. ' + exam.m[2] + '</p>';
+    html += '<p>Answer: <span class="blank"></span></p>';
+    html += '<h3>B. Complete the table</h3>';
+    html += '<table><tr><th>Item</th><th>Details</th></tr>';
+    for (var i = 0; i < exam.r.length; i++) {
+        html += '<tr><td>' + exam.r[i] + '</td><td style="color:#3b82f6;">______________</td></tr>';
+    }
+    html += '</table>';
+    html += '<h3>C. Correct the false statements</h3>';
+    for (var i = 0; i < exam.f.length; i++) {
+        html += '<p>' + (i + 1) + '. <strong>False:</strong> ' + exam.f[i] + '</p>';
+        html += '<p><strong>Correction:</strong> <span class="blank"></span></p>';
+    }
+    html += '<h3>D. Reference questions</h3>';
+    for (var i = 0; i < exam.ref.length; i++) {
+        html += '<p>' + (i + 1) + '. ' + exam.ref[i] + '</p>';
+        html += '<p><strong>Answer:</strong> <span class="blank"></span></p>';
+    }
+    html += '<h3>E. Personal opinion</h3>';
+    html += '<p>' + exam.o + '</p>';
+    html += '<textarea placeholder="Write your opinion..."></textarea>';
+    html += '<h3>✏️ Language Practice</h3>';
+    html += '<p style="color:#fbbf24;">Word bank: ' + exam.lang.gw.join(', ') + '</p>';
+    html += '<p>' + exam.lang.gf + '</p>';
+    html += '<p>' + exam.lang.ten + '</p>';
+    html += '<h3>Reorder the sentences</h3>';
+    for (var i = 0; i < exam.lang.re.length; i++) {
+        html += '<p>' + (i + 1) + '. ' + exam.lang.re[i] + '</p>';
+    }
+    html += '<h3>✍️ Writing Task (' + exam.w + ')</h3>';
+    html += '<p>' + exam.wp + '</p>';
+    html += '<textarea placeholder="Write here..." style="min-height:150px;"></textarea>';
+    box.innerHTML = html;
+    content.appendChild(box);
+    var actions = document.createElement('div');
+    actions.innerHTML = '<button class="btn" onclick="openPDF()">📄 PDF</button><button class="btn btn-green" onclick="shareExam()">📤 Share</button><button class="btn btn-orange" onclick="window.print()">🖨️ Print</button><button class="btn btn-purple" onclick="window.print()">💾 Save</button>';
+    content.appendChild(actions);
+}
+
+function openPDF() {
+    var exam = examData[currentKey];
+    var win = window.open('', '_blank');
+    win.document.write('<html><head><title>' + exam.t + '</title></head><body style="font-family:Arial;padding:30px;">');
+    win.document.write('<h1>' + exam.t + '</h1>');
+    win.document.write('<p>Prepared by Mr.Zaafouri Abdelmalek</p><hr>');
+    win.document.write('<h2>Reading Comprehension</h2>');
+    win.document.write('<p>' + exam.p + '</p>');
+    win.document.write('<h3>A. Main idea</h3>');
+    win.document.write('<p>a. ' + exam.m[0] + '</p><p>b. ' + exam.m[1] + '</p><p>c. ' + exam.m[2] + '</p>');
+    win.document.write('<h3>B. Table</h3>');
+    for (var i = 0; i < exam.r.length; i++) {
+        win.document.write('<p>' + exam.r[i] + ': ______________</p>');
+    }
+    win.document.write('<h3>C. False statements</h3>');
+    for (var i = 0; i < exam.f.length; i++) {
+        win.document.write('<p>' + (i + 1) + '. ' + exam.f[i] + ' → ______________</p>');
+    }
+    win.document.write('<h3>D. References</h3>');
+    for (var i = 0; i < exam.ref.length; i++) {
+        win.document.write('<p>' + (i + 1) + '. ' + exam.ref[i] + ' → ______________</p>');
+    }
+    win.document.write('<h3>E. Writing</h3>');
+    win.document.write('<p>' + exam.wp + '</p>');
+    win.document.write('<p style="margin-top:40px;color:#8B5CF6;">Prepared by Mr.Zaafouri Abdelmalek</p>');
+    win.document.write('</body></html>');
+    win.document.close();
+}
+
+function shareExam() {
+    var exam = examData[currentKey];
+    if (navigator.share) {
+        navigator.share({ title: exam.t, text: exam.t + ' · Mr.Zaafouri Abdelmalek' }).catch(function(){});
+    } else {
+        alert('Copied!');
+    }
+}
+
+renderChips();
+renderHome(0);
+</script>
+</body>
+</html>
